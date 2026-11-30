@@ -9,15 +9,33 @@
   in the ISO builder (kib) you could untick it on the Packages screen and build an ohmychadwm ISO without its
   wallpapers. Now ticking ohmychadwm brings the paintings along. The builder hides the row and lists it under
   "Ships with your editions". The default ISO is unchanged because the package already shipped there.
+- **Black screen on the NVIDIA boot entries fixed in the live session.** On riker (RTX 2060) v26.11.30 with boot
+  line 2 (`driver=nonfree`) stopped at SDDM "Failed to read display number from pipe": nvidia.ko was loaded at
+  6.6 s, but nvidia_drm (the NVIDIA screen device, card1) came later, so Xorg started at 12.05 s on simpledrm
+  (card0), chose modesetting and crashed. The live login screen now waits for nvidia_drm, at most 60 s, and only
+  on the NVIDIA entries. Same fix as installed systems get from `kiro-hwd drm-wait` (no early KMS, see
+  kiro-hwd-nemesis 57b5b38).
 
 ### Technical Details
 - Added `#kiro-atelier-wallpapers` to `### >>> EDITION-BLOCK ohmychadwm >>>`. `apply_editions` uncomments it, and
   kib's `read_edition_fixed` / `always_shipped` treat it as edition-fixed. The TIER 3 line stays, so XFCE-only
   builds can still leave it out. Listing a package in both the base list and an edition block is an existing
   pattern (alacritty, dmenu, feh).
+- Live-only airootfs files: `etc/udev/rules.d/71-kiro-live-nvidia-drm.rules` (`SUBSYSTEM=="module",
+  KERNEL=="nvidia_drm", TAG+="systemd"`), `etc/systemd/system/kiro-live-nvidia-drm.target`
+  (`ConditionKernelCommandLine=|driver=nonfree` / `|driver=nonfreechwd`, `Wants=/After=sys-module-nvidia_drm.device`,
+  `JobTimeoutSec=60s`) and `etc/systemd/system/display-manager.service.d/10-kiro-live-nvidia.conf` (`Wants=/After=`
+  the target). On the open-driver entries the condition fails and the target is skipped at once. No
+  modules-load.d entry: on `driver=free` nvidia is blacklisted and the unit would fail. kiro_final removes all three
+  from installs (kiro-calamares-config-next eaf4b7f).
+- Checked in riker's running v26.11.30 live session (files copied in, `daemon-reload`): sddm gets the target, the
+  device unit goes active, and an SDDM restart brought Xorg up on the nvidia driver. A fresh boot of the next build
+  is the real test.
 
 ### Files Modified
 - `archiso/packages.x86_64`
+- `archiso/airootfs/etc/udev/rules.d/71-kiro-live-nvidia-drm.rules`, `archiso/airootfs/etc/systemd/system/kiro-live-nvidia-drm.target`,
+  `archiso/airootfs/etc/systemd/system/display-manager.service.d/10-kiro-live-nvidia.conf` (new), `CHANGELOG.md`
 
 ## 2026.11.28
 
