@@ -2,10 +2,10 @@
 # shellcheck disable=SC2034
 
 iso_name="kiro-next"
-iso_label="kiro-next-v26.11.30"
+iso_label="kiro-next-v26.12.08"
 iso_publisher="kiro"
 iso_application="Kiro Live/Rescue CD"
-iso_version="v26.11.30"
+iso_version="v26.12.08"
 install_dir="arch"
 # Appended to every boot entry via its %KERNEL_PARAMS% token (archiso 91+).
 kernel_params_x86_64="cow_spacesize=75% copytoram=n"
