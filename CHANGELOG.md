@@ -2,6 +2,15 @@
 
 > Complete history of the KIRO ISO project — newest first. Each entry explains not just what changed, but why it was done and what benefit it brings. Daily rebuilds (version bump + mirrorlist refresh only) are grouped into a single line.
 
+## 2026.12.24
+
+### What Changed
+- **The free Gaming Tweak Tool is on the ISO** (`gaming-tweak-tool`, in the block of Kiro's apps): it sets up Steam and GameMode.
+  Super + Ctrl + Shift + G opens it on the desktops that have that key.
+
+### Files Modified
+- `archiso/packages.x86_64`
+
 ## 2026.12.23
 
 ### What Changed
