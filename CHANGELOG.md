@@ -5,6 +5,8 @@
 ## 2026.12.26
 
 ### What Changed
+- **The free Virtual Machine Tweak Tool is on the ISO** (`virtual-machine-tweak-tool`, next to the Gaming Tweak Tool): it sets up QEMU with
+  virt-manager, or VirtualBox, when the user asks for it. Nothing of those is on the ISO.
 - **The Plank dock is on the ISO** (`plank-reloaded-git`, Chaotic-AUR, under 1 MB to download). Our 200 dock themes were already there, without the dock. It does
   not start by itself: open Plank from the menu.
 - **The live session starts up to 30 s sooner without NVIDIA.** The login screen waited for an NVIDIA driver on every boot line; now only on the
