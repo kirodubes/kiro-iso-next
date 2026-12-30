@@ -2,6 +2,15 @@
 
 > Complete history of the KIRO ISO project — newest first. Each entry explains not just what changed, but why it was done and what benefit it brings. Daily rebuilds (version bump + mirrorlist refresh only) are grouped into a single line.
 
+## 2026.12.30
+
+### What Changed
+- **Four `-nemesis` packages back to their normal names** (`kiro-bootloader-grub`, `plymouth-theme-kiro-logo`, `kiro-hwd`, `kiro-iso-builder`): the test versions are no longer in our
+  repos, and the build stopped on them. The same four as on the normal Kiro ISO.
+
+### Files Modified
+- `archiso/packages.x86_64`
+
 ## 2026.12.26
 
 ### What Changed

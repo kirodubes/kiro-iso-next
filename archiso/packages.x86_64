@@ -228,7 +228,7 @@ sdl2-compat
 ###  INSTALLER / CALAMARES — the installer and its install-time helpers
 calamares-next
 hwdetect
-kiro-bootloader-grub-nemesis
+kiro-bootloader-grub
 kiro-grub-theme
 kiro-calamares-config-next
 kiro-calamares-tweak-tool-nemesis
@@ -236,7 +236,7 @@ mkinitcpio-firmware
 mkinitcpio-openswap
 os-prober
 pacman-hook-kernel-install
-plymouth-theme-kiro-logo-nemesis
+plymouth-theme-kiro-logo
 update-grub
 
 ###  LIVE-ENV GUEST TOOLS  (open-vm-tools / qemu-guest-agent live in ARCHISO BASE)
@@ -975,7 +975,7 @@ archlinux-tools
 cronie
 gparted
 irqbalance
-kiro-hwd-nemesis
+kiro-hwd
 sysz
 upower
 zram-generator
@@ -1021,7 +1021,7 @@ kiro-arc-kde
 kiro-bash-config
 kiro-dot-files
 kiro-fish-config
-kiro-iso-builder-nemesis
+kiro-iso-builder
 kiro-keybindings
 kiro-kvantum
 kiro-sddm-simplicity
