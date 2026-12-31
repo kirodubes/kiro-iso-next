@@ -10,6 +10,9 @@ Useful for spotting cost regressions when changing squashfs compression, kernel 
 
 | When             | Version    | Kernel(s)                  | Squashfs       | Duration | ISO size | Notes                                    |
 |------------------|------------|----------------------------|----------------|----------|----------|------------------------------------------|
+| 2026-12-31 05:00 | v26.12.31 | linux-cachyos linux-lts | zstd L6 -b 1M | 13m41s | 6.3G | |
+| 2026-12-30 23:23 | v26.12.30 | linux-cachyos linux-lts | zstd L6 -b 1M | 14m32s | 6.3G | |
+| 2026-12-30 11:51 | v26.12.30 | linux-cachyos linux-lts | zstd L6 -b 1M | 18m28s | 6.3G | |
 | 2026-12-28 21:57 | v26.12.28 | linux-cachyos linux-lts | zstd L6 -b 1M | 10m2s | 6.3G | |
 | 2026-12-15 07:53 | v26.12.15 | linux-cachyos linux-lts | zstd L6 -b 1M | 9m21s | 6.4G | |
 | 2026-12-08 20:44 | v26.12.08 | linux-cachyos linux-lts | zstd L6 -b 1M | 8m59s | 6.4G | |
@@ -52,4 +55,5 @@ Useful for spotting cost regressions when changing squashfs compression, kernel 
 
 | When             | ISO        | Target              | Duration | mkinitcpio passes | Notes                                          |
 |------------------|------------|---------------------|----------|-------------------|------------------------------------------------|
+| 2026-12-31 05:26 | v26.12.31  | metal-B | ~3m | - | F2FS + swap file + systemd-boot, second SSD beside Windows; hibernate good; kiro-audit 146/0/0 |
 | 2026-06-08 13:25 | v26.06.08  | kvm-vm | 2m35s    | 2                 | Part B validated: spice-vdagent kept on kvm    |
