@@ -10,6 +10,7 @@ Useful for spotting cost regressions when changing squashfs compression, kernel 
 
 | When             | Version    | Kernel(s)                  | Squashfs       | Duration | ISO size | Notes                                    |
 |------------------|------------|----------------------------|----------------|----------|----------|------------------------------------------|
+| 2026-12-31 12:43 | v27.01.01 | linux-cachyos linux-lts | zstd L6 -b 1M | 16m32s | 6.3G | |
 | 2026-12-31 05:00 | v26.12.31 | linux-cachyos linux-lts | zstd L6 -b 1M | 13m41s | 6.3G | |
 | 2026-12-30 23:23 | v26.12.30 | linux-cachyos linux-lts | zstd L6 -b 1M | 14m32s | 6.3G | |
 | 2026-12-30 11:51 | v26.12.30 | linux-cachyos linux-lts | zstd L6 -b 1M | 18m28s | 6.3G | |
@@ -55,5 +56,7 @@ Useful for spotting cost regressions when changing squashfs compression, kernel 
 
 | When             | ISO        | Target              | Duration | mkinitcpio passes | Notes                                          |
 |------------------|------------|---------------------|----------|-------------------|------------------------------------------------|
+| 2026-12-31 13:09 | v27.01.01  | kvm-vm | 9m12s | - | automatic (profile), ext4 + systemd-boot; fsck hook kept, disk check runs; kiro-audit 146/0/0 |
+| 2026-12-31 12:56 | v27.01.01  | kvm-vm | 12m18s | - | automatic (profile), XFS + systemd-boot; fsck hook left out, no message at boot; kiro-audit 146/0/0 |
 | 2026-12-31 05:26 | v26.12.31  | metal-B | ~3m | - | F2FS + swap file + systemd-boot, second SSD beside Windows; hibernate good; kiro-audit 146/0/0 |
 | 2026-06-08 13:25 | v26.06.08  | kvm-vm | 2m35s    | 2                 | Part B validated: spice-vdagent kept on kvm    |
