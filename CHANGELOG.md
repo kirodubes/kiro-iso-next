@@ -5,6 +5,8 @@
 ## 2027.01.02
 
 ### What Changed
+- **The short `.bashrc` is in the repo now.** The aliases and functions come from the package `kiro-bash-config`, so fixes reach everybody with a normal
+  update, and your own go in `~/.bashrc-personal`. The build already put this file on the ISO; a clone of this repo still had the old long one.
 - **Stop really stops the build.** After Stop in Kiro ISO Builder during the package download, pacman went on downloading and writing in the
   build folder as root, while the app said "Build stopped" and offered to remove that folder. Stop, Ctrl+C and the clean-up before a
   new build now end what is left of the old build first, and then unmount.
@@ -17,6 +19,7 @@
 - Tested in a VM: Stop in the app, Ctrl+C in a terminal, a running mksquashfs with a mount; other root programs stay alive.
 
 ### Files Modified
+- `archiso/airootfs/etc/skel/.bashrc`
 - `build-scripts/unmount-build.sh`, `build-scripts/build-the-iso.sh`
 
 ## 2027.01.01
